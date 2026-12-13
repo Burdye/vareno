@@ -518,11 +518,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .login-submit { height: 42px; margin-top: 2px; justify-content: center; }
 .login-submit svg { margin-left: auto; }
 .login-submit:hover svg { transform: translateX(3px); }
-.login-demo-divider { display: flex; align-items: center; gap: 10px; margin: -2px 0; color: #a1a1ae; font-size: 9px; }
-.login-demo-divider span { flex: 1; height: 1px; background: #ececf1; }
-.login-demo-button { height: 42px; display: flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid #eadde0; border-radius: 7px; color: #973245; background: #fff; font-size: 10px; font-weight: 650; transition: border-color .16s, background .16s, transform .16s; }
-.login-demo-button:hover:not(:disabled) { transform: translateY(-1px); border-color: #d7aab1; background: #fff8f8; }
-.login-demo-button:disabled { cursor: not-allowed; opacity: .55; }
 .login-security { margin-top: 22px; display: flex; justify-content: center; align-items: center; gap: 6px; color: #a1a1ae; font-size: 8.5px; }
 .secure-dot { width: 5px; height: 5px; border-radius: 50%; background: #46b189; box-shadow: 0 0 0 3px #ecf8f3; }
 .login-bottom { position: absolute; right: 25px; bottom: 23px; left: 25px; color: #a1a1ae; text-align: center; font-size: 9px; }
