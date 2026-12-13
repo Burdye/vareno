@@ -53,10 +53,11 @@ export async function getDashboardSnapshot(): Promise<DashboardSnapshot> {
   const chartStart = new Date(Date.UTC(currentYear, currentMonth - 11, 1));
   const currentStart = new Date(Date.UTC(currentYear, currentMonth, 1));
   const priorStart = new Date(Date.UTC(currentYear, currentMonth - 1, 1));
-  const [profileResult, salesResult, stockResult, productionResult, approvalsResult] = await Promise.all([
+  const [profileResult, salesResult, stockResult, materialsResult, productionResult, approvalsResult] = await Promise.all([
     profilePromise,
     supabase.from("sales").select("id,customer_name,total,status,payment_status,created_at,sale_items(quantity,sku,unit_price,discount,product_variants(unit_cost,products(product_categories(name))))").gte("created_at", chartStart.toISOString()).neq("status", "Dibatalkan").order("created_at", { ascending: false }).limit(3000),
     supabase.from("stock_balances").select("item_type,item_code,item_name,quantity,minimum_stock,unit_cost"),
+    supabase.from("raw_materials").select("code,unit").eq("active", true),
     supabase.from("production_orders").select("id,status,result_quantity,planned_quantity").in("status", ["Direncanakan", "Diproses", "Menunggu QC", "Selesai QC"]),
     supabase.from("purchase_orders").select("id").eq("status", "Menunggu Persetujuan"),
   ]);
@@ -64,6 +65,7 @@ export async function getDashboardSnapshot(): Promise<DashboardSnapshot> {
   if (profileError || !profile?.active || !profile.role) return emptySnapshot(profileError?.message ?? "Profil aktif tidak ditemukan.");
   const { data: sales, error: salesError } = salesResult;
   const { data: stock, error: stockError } = stockResult;
+  const { data: materials, error: materialsError } = materialsResult;
   const { data: production, error: productionError } = productionResult;
   const { data: approvals, error: approvalsError } = approvalsResult;
   const metadata = claims.user_metadata;
@@ -73,11 +75,12 @@ export async function getDashboardSnapshot(): Promise<DashboardSnapshot> {
     sales: roleCanReadSales(profile.role), stock: roleCanReadStock(profile.role),
     production: roleCanReadProduction(profile.role), purchases: roleCanReadPurchases(profile.role),
   };
-  const queryError = salesError ?? stockError ?? productionError ?? approvalsError;
+  const queryError = salesError ?? stockError ?? materialsError ?? productionError ?? approvalsError;
   if (queryError) return emptySnapshot(queryError.message, greetingName);
 
   const salesRows = sales ?? [];
   const stockRows = stock ?? [];
+  const materialUnits = new Map((materials ?? []).map((material) => [material.code, material.unit]));
   const monthAmounts = Array.from({ length: 12 }, () => 0);
   const monthLabels = Array.from({ length: 12 }, (_, index) => new Intl.DateTimeFormat("id-ID", { month: "short", timeZone: "UTC" }).format(new Date(Date.UTC(currentYear, currentMonth - 11 + index, 15))));
   for (const sale of salesRows) {
@@ -92,9 +95,15 @@ export async function getDashboardSnapshot(): Promise<DashboardSnapshot> {
   const inventoryValue = stockRows.reduce((sum, item) => sum + Number(item.quantity ?? 0) * Number(item.unit_cost ?? 0), 0);
   const activeProduction = production?.filter((item) => ["Direncanakan", "Diproses", "Menunggu QC"].includes(item.status)).length ?? 0;
   const pendingQc = production?.filter((item) => item.status === "Menunggu QC").length ?? 0;
-  const alerts = stockRows.filter((item) => Number(item.quantity ?? 0) <= Number(item.minimum_stock ?? 0)).slice(0, 5).map((item) => ({
-    name: item.item_name ?? item.item_code, code: item.item_code, stock: `${Number(item.quantity ?? 0)} unit`, threshold: `${Number(item.minimum_stock ?? 0)} unit`, severity: "urgent" as const,
-  }));
+  const alerts = stockRows.filter((item) => Number(item.quantity ?? 0) <= Number(item.minimum_stock ?? 0)).slice(0, 5).map((item) => {
+    const unit = item.item_type === "produk_jadi" ? "unit" : materialUnits.get(item.item_code) ?? "";
+    const quantity = (value: number) => value.toLocaleString("id-ID", { maximumFractionDigits: 3 });
+    return {
+      name: item.item_name ?? item.item_code, code: item.item_code,
+      stock: [quantity(Number(item.quantity ?? 0)), unit].filter(Boolean).join(" "),
+      threshold: [quantity(Number(item.minimum_stock ?? 0)), unit].filter(Boolean).join(" "), severity: "urgent" as const,
+    };
+  });
 
   let grossProfit = 0;
   const categorySales = new Map<string, { amount: number; quantity: number }>();

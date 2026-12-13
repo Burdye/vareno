@@ -157,7 +157,8 @@ export async function getModulePageData(moduleKey: string, definition: ModuleDef
         const checks = records(order.quality_checks);
         const passed = checks.reduce((sum, item) => sum + num(item.passed_quantity), 0);
         const rework = checks.reduce((sum, item) => sum + num(item.rework_quantity), 0);
-        return row(str(order.id), { "No. perintah": str(order.id), "Produk / Varian": `${str(order.sku)} · ${str(order.variant_name)}`, Rencana: `${num(order.planned_quantity)} unit`, "Hasil QC": checks.length ? `${passed} lolos · ${rework} perbaikan` : "Belum diperiksa", "Target selesai": date(order.target_date), Status: str(order.status) }, { __id: str(order.id), __sku: str(order.sku), __status: str(order.status) });
+        const failed = checks.reduce((sum, item) => sum + num(item.failed_quantity), 0);
+        return row(str(order.id), { "No. perintah": str(order.id), "Produk / Varian": `${str(order.sku)} · ${str(order.variant_name)}`, Rencana: `${num(order.planned_quantity)} unit`, "Hasil QC": checks.length ? `${passed} lolos · ${rework} perbaikan · ${failed} gagal` : "Belum diperiksa", "Target selesai": date(order.target_date), Status: str(order.status) }, { __id: str(order.id), __sku: str(order.sku), __status: str(order.status) });
       });
       const active = orders.filter((item) => ["Direncanakan", "Diproses", "Menunggu QC"].includes(str(item.status))).length;
       const qc = orders.filter((item) => item.status === "Menunggu QC").length;
@@ -266,7 +267,7 @@ export async function getModulePageData(moduleKey: string, definition: ModuleDef
       const { data, error } = usersResult;
       if (error) return failed(definition, error.message, role);
       const profiles = records(data);
-      return { rows: profiles.map((item) => row(str(item.id), { "Nama pengguna": str(item.full_name), Email: str(item.email), Peran: str(item.role), "Aktivitas terakhir": date(item.created_at), Status: item.active ? "Aktif" : "Nonaktif" }, { __userId: str(item.id), __status: item.active ? "Aktif" : "Nonaktif" })), options: {}, error: null, role,
+      return { rows: profiles.map((item) => row(str(item.id), { "Nama pengguna": str(item.full_name), Email: str(item.email), Peran: str(item.role), "Tanggal dibuat": date(item.created_at), Status: item.active ? "Aktif" : "Nonaktif" }, { __userId: str(item.id), __status: item.active ? "Aktif" : "Nonaktif" })), options: {}, error: null, role,
         metrics: [{ label: "Pengguna terdaftar", value: String(profiles.length), note: "profil aktif dan nonaktif" }, { label: "Peran tersedia", value: "7", note: "sesuai skema akses" }, { label: "Akun nonaktif", value: String(profiles.filter((item) => !item.active).length), note: "tidak dapat memakai aplikasi" }] };
     }
 

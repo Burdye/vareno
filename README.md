@@ -11,8 +11,8 @@ Dashboard ERP responsif berbasis Next.js App Router dan Supabase. Aplikasi hanya
 
 ## Menyiapkan Supabase
 
-1. Pastikan skema awal sudah diterapkan. Jika belum, jalankan `supabase/migrations/202610260001_initial_schema.sql` sekali. Setelah itu jalankan `supabase/migrations/202610260002_workflows.sql` sekali di SQL Editor; jangan menjalankan migrasi awal ulang jika tabelnya sudah ada.
-2. Untuk database baru yang kosong, jalankan `supabase/seed.sql` setelah migrasi jika Anda ingin mengisi data awal ilustrasi ke database tersebut. Jangan jalankan seed pada database produksi yang berisi data perusahaan.
+1. Pastikan skema awal sudah diterapkan. Jika belum, jalankan `supabase/migrations/202610260001_initial_schema.sql` sekali. Setelah itu jalankan `supabase/migrations/202610260002_workflows.sql`, lalu `supabase/migrations/202610260003_anonymous_demo_admin.sql` jika login demo diperlukan, kemudian `supabase/migrations/202612130001_profile_emails.sql` dan `supabase/migrations/202612130002_admin_role_access.sql`. Migrasi role Admin tetap diperlukan meski login demo tidak dipakai. Jangan menjalankan migrasi awal ulang jika tabelnya sudah ada.
+2. Untuk database baru yang kosong, jalankan `supabase/seed.sql` setelah migrasi jika Anda ingin mengisi data awal ilustrasi. Jangan jalankan seed pada database produksi yang berisi data perusahaan.
 3. Buat akun di Supabase Authentication, lalu buat baris `public.profiles` dengan `id` yang sama dengan `auth.users.id`, nama, peran, dan `active = true`.
 4. Peran yang tersedia: `Pemilik`, `Admin`, `Pengadaan`, `Gudang`, `Produksi`, `Penjualan`, dan `Keuangan`.
 5. Login ke aplikasi. Jika koneksi, tabel, policy, atau fungsi database bermasalah, halaman menampilkan errornya dan tidak mengganti data dengan contoh.

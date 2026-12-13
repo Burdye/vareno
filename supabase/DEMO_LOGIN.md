@@ -5,7 +5,7 @@
 Setup satu kali di proyek Supabase:
 
 1. Buka **Authentication → Sign In / Providers** dan aktifkan **Anonymous Sign-ins**.
-2. Di **SQL Editor**, jalankan migration `202610260002_workflows.sql` jika belum pernah dijalankan, lalu jalankan `202610260003_anonymous_demo_admin.sql`.
+2. Di **SQL Editor**, jalankan migration `202610260002_workflows.sql` jika belum pernah dijalankan, lalu `202610260003_anonymous_demo_admin.sql`, `202612130001_profile_emails.sql`, dan `202612130002_admin_role_access.sql`.
 3. Muat ulang aplikasi lalu klik **Masuk demo**.
 
 Setiap orang yang dapat membuka aplikasi bisa masuk sebagai Admin demo. Gunakan untuk prototype dengan data demo.

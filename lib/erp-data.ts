@@ -43,7 +43,7 @@ export const moduleDefinitions: Record<string, ModuleDefinition> = {
     metrics: metrics(["Penjualan tercatat", "Realisasi produksi", "Arus kas bersih"]),
   },
   users: {
-    title: "Pengguna & Hak Akses", eyebrow: "PENGATURAN", description: "Kelola profil aktif dan peran setiap anggota tim.", action: "Undang pengguna", columns: ["Nama pengguna", "Email", "Peran", "Aktivitas terakhir", "Status"], rows: emptyRows,
+    title: "Pengguna & Hak Akses", eyebrow: "PENGATURAN", description: "Kelola profil aktif dan peran setiap anggota tim.", action: "Undang pengguna", columns: ["Nama pengguna", "Email", "Peran", "Tanggal dibuat", "Status"], rows: emptyRows,
     metrics: metrics(["Pengguna terdaftar", "Peran tersedia", "Akun nonaktif"]),
   },
   activity: {

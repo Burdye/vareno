@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { ArrowRight, Eye, EyeOff, LockKeyhole, Mail, Sparkles } from "lucide-react";
 import { createSupabaseBrowserClient, hasSupabaseConfig } from "@/lib/supabase/client";
 
@@ -19,6 +19,13 @@ export default function LoginPage() {
   const [error, setError] = useState("");
   const configured = hasSupabaseConfig();
 
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("error") === "profile") {
+      setError("Akun berhasil masuk ke Supabase Auth, tetapi profil aplikasi belum aktif atau belum ditemukan. Pastikan UID pada public.profiles sama dengan UID akun ini.");
+    }
+  }, []);
+
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError("");
@@ -29,9 +36,31 @@ export default function LoginPage() {
     }
     setLoading(true);
     try {
-      const { error: authError } = await supabase.auth.signInWithPassword({ email, password });
+      const { data, error: authError } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
       if (authError) {
-        setError("Email atau kata sandi belum sesuai. Periksa kembali lalu coba lagi.");
+        setError(authError.message.toLowerCase().includes("email not confirmed")
+          ? "Email akun belum dikonfirmasi. Konfirmasi email di Supabase atau minta admin meninjau pengaturan konfirmasi email."
+          : "Email atau kata sandi belum sesuai. Periksa kembali email, kata sandi, dan status konfirmasi akun di Supabase.");
+        return;
+      }
+      if (!data.user) {
+        setError("Supabase menerima permintaan login tetapi tidak mengembalikan pengguna. Silakan coba lagi.");
+        return;
+      }
+
+      const { data: profile, error: profileError } = await supabase
+        .from("profiles")
+        .select("role,active")
+        .eq("id", data.user.id)
+        .maybeSingle();
+      if (profileError) {
+        await supabase.auth.signOut();
+        setError("Akun berhasil diautentikasi, tetapi profil tidak dapat dibaca. Pastikan migrasi Supabase sudah dijalankan dan kebijakan akses profil tersedia.");
+        return;
+      }
+      if (!profile?.active || !profile.role) {
+        await supabase.auth.signOut();
+        setError("Email dan kata sandi cocok, tetapi profil aplikasi belum ada atau belum aktif. Buat public.profiles dengan UID yang sama dan active = true.");
         return;
       }
       router.replace("/");
@@ -157,7 +186,7 @@ export default function LoginPage() {
           </form>
           <div className="login-security"><span className="secure-dot" /> Autentikasi dan data diambil dari Supabase</div>
         </div>
-        <div className="login-bottom">Akun dikelola admin perusahaan melalui Supabase.</div>
+        <div className="login-bottom"><Link href="/about">Tentang VARENO</Link><span> · </span>Akun dikelola admin perusahaan melalui Supabase.</div>
       </section>
     </main>
   );

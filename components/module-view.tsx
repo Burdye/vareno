@@ -310,7 +310,7 @@ export function ModuleView({ moduleKey, definition, initialRows, metrics, option
     }
     if (moduleKey === "sales") {
       if (["Baru", "Menunggu Pengeluaran Barang", "Terpenuhi Sebagian"].includes(status) && ["Gudang", "Penjualan", "Pemilik", "Admin"].includes(userRole)) actions.push({ action: "fulfill", label: "Penuhi pesanan" });
-      if (record.Pembayaran !== "Lunas" && ["Penjualan", "Keuangan", "Pemilik", "Admin"].includes(userRole)) actions.push({ action: "payment", label: "Catat pembayaran" });
+      if (status !== "Dibatalkan" && record.Pembayaran !== "Lunas" && ["Penjualan", "Keuangan", "Pemilik", "Admin"].includes(userRole)) actions.push({ action: "payment", label: "Catat pembayaran" });
     }
     if (moduleKey === "finance" && status === "Menunggu Verifikasi" && ["Keuangan", "Pemilik", "Admin"].includes(userRole)) {
       actions.push({ action: "verify", label: "Verifikasi" }, { action: "reject", label: "Batalkan transaksi" });

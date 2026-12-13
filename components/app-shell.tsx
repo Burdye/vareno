@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
-  Activity, BarChart3, Boxes, ChevronDown, CircleHelp, ClipboardList, Factory, LayoutDashboard,
+  Activity, BarChart3, Boxes, ChevronDown, CircleHelp, ClipboardList, Factory, Info, LayoutDashboard,
   LogOut, Menu, Package, Search, ShoppingBag, ShoppingCart, Users, WalletCards, X, Bell,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
@@ -169,6 +169,7 @@ export function AppShell({ children, user }: { children: ReactNode; user: { name
           ))}
         </nav>
         <div className="sidebar-bottom">
+          <Link className="nav-link about-sidebar-link" href="/about" onMouseEnter={() => warmRoute("/about")} onFocus={() => warmRoute("/about")} onClick={() => startNavigation("/about")}><span className="nav-glyph nav-glyph-about"><Info size={17} /></span><span>Tentang VARENO</span></Link>
           <Link className={`nav-link support-link${pathname === "/help" ? " active" : ""}`} href="/help" onMouseEnter={() => warmRoute("/help")} onFocus={() => warmRoute("/help")} onClick={() => startNavigation("/help")} aria-current={pathname === "/help" ? "page" : undefined}><span className="nav-glyph nav-glyph-support"><CircleHelp size={17} /></span><span>Pusat bantuan</span></Link>
           <div className="plan-card">
             <div className="plan-icon"><ClipboardList size={17} /></div>
