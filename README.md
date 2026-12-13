@@ -2,6 +2,9 @@
 
 Dashboard ERP responsif berbasis Next.js App Router dan Supabase. Aplikasi hanya menampilkan data dari Supabase dan tidak memakai fallback pratinjau.
 
+**Project Information:**  
+Developed for EIS Exam.
+
 ## Menjalankan aplikasi
 
 1. Gunakan Node.js 20.9 atau lebih baru.
