@@ -39,7 +39,7 @@ export const moduleDefinitions: Record<string, ModuleDefinition> = {
     metrics: metrics(["Kas masuk", "Kas keluar", "Menunggu verifikasi"]),
   },
   reports: {
-    title: "Laporan & KPI", eyebrow: "ANALISIS", description: "Ringkasan kinerja penjualan, persediaan, produksi, dan keuangan perusahaan.", action: "Ekspor CSV", columns: ["Laporan", "Periode", "Diperbarui", "Pemilik data", "Nilai", "Status"], rows: emptyRows,
+    title: "Laporan & KPI", eyebrow: "ANALISIS", description: "Ringkasan kinerja penjualan, persediaan, produksi, dan keuangan perusahaan.", action: "Ekspor CSV", columns: ["Laporan", "Periode", "Diperbarui", "Bagian penanggung jawab", "Nilai", "Status"], rows: emptyRows,
     metrics: metrics(["Penjualan tercatat", "Realisasi produksi", "Arus kas bersih"]),
   },
   users: {

@@ -243,10 +243,10 @@ export async function getModulePageData(moduleKey: string, definition: ModuleDef
       const verifiedIncome = finance.filter((item) => item.direction === "MASUK" && item.status === "Terverifikasi").reduce((sum, item) => sum + num(item.amount), 0);
       const verifiedExpense = finance.filter((item) => item.direction === "KELUAR" && item.status === "Terverifikasi").reduce((sum, item) => sum + num(item.amount), 0);
       const rows = [
-        row("sales", { Laporan: "Ringkasan penjualan", Periode: "Seluruh data", Diperbarui: date(new Date()), "Pemilik data": "Penjualan", Nilai: rupiah(revenue), Status: `${sales.length} transaksi` }),
-        row("inventory", { Laporan: "Posisi persediaan", Periode: "Saldo saat ini", Diperbarui: date(new Date()), "Pemilik data": "Gudang", Nilai: rupiah(inventoryValue), Status: `${stock.length} item` }),
-        row("production", { Laporan: "Realisasi produksi", Periode: "Seluruh data", Diperbarui: date(new Date()), "Pemilik data": "Produksi", Nilai: `${produced} / ${planned} unit`, Status: `${production.length} perintah` }),
-        row("finance", { Laporan: "Arus kas terverifikasi", Periode: "Seluruh data", Diperbarui: date(new Date()), "Pemilik data": "Keuangan", Nilai: rupiah(verifiedIncome - verifiedExpense), Status: "Terverifikasi" }),
+        row("sales", { Laporan: "Ringkasan penjualan", Periode: "Seluruh data", Diperbarui: date(new Date()), "Bagian penanggung jawab": "Penjualan", Nilai: rupiah(revenue), Status: `${sales.length} transaksi` }),
+        row("inventory", { Laporan: "Posisi persediaan", Periode: "Saldo saat ini", Diperbarui: date(new Date()), "Bagian penanggung jawab": "Gudang", Nilai: rupiah(inventoryValue), Status: `${stock.length} item` }),
+        row("production", { Laporan: "Realisasi produksi", Periode: "Seluruh data", Diperbarui: date(new Date()), "Bagian penanggung jawab": "Produksi", Nilai: `${produced} / ${planned} unit`, Status: `${production.length} perintah` }),
+        row("finance", { Laporan: "Arus kas terverifikasi", Periode: "Seluruh data", Diperbarui: date(new Date()), "Bagian penanggung jawab": "Keuangan", Nilai: rupiah(verifiedIncome - verifiedExpense), Status: "Terverifikasi" }),
       ];
       return { rows, options: {}, error: null, role, metrics: [
         { label: "Penjualan tercatat", value: rupiah(revenue), note: `${sales.length} transaksi` },

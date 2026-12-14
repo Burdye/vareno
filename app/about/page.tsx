@@ -41,7 +41,7 @@ const modules: { title: string; description: string; icon: LucideIcon }[] = [
 ];
 
 const roles: { name: string; responsibility: string; icon: LucideIcon }[] = [
-  { name: "Pemilik", responsibility: "Memantau kinerja usaha dan menggunakan ringkasan informasi untuk mengambil keputusan.", icon: BriefcaseBusiness },
+  { name: "Manager", responsibility: "Memantau kinerja usaha dan menggunakan ringkasan informasi untuk mengambil keputusan.", icon: BriefcaseBusiness },
   { name: "Admin", responsibility: "Mengelola akun, akses pengguna, dan dukungan operasional sistem.", icon: ShieldCheck },
   { name: "Pengadaan", responsibility: "Mencatat pemasok, kebutuhan pembelian, dan pesanan barang.", icon: ShoppingCart },
   { name: "Gudang", responsibility: "Memeriksa penerimaan barang dan mengelola pencatatan persediaan.", icon: PackageCheck },

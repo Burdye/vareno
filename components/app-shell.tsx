@@ -12,7 +12,7 @@ import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 
 type NavigationItem = { label: string; href: string; icon: LucideIcon };
 const rolePaths: Record<string, string[]> = {
-  Pemilik: ["/", "/products", "/purchases", "/inventory", "/production", "/sales", "/finance", "/reports", "/users", "/activity"],
+  Manager: ["/", "/products", "/purchases", "/inventory", "/production", "/sales", "/finance", "/reports", "/users", "/activity"],
   Admin: ["/", "/products", "/purchases", "/inventory", "/production", "/sales", "/finance", "/reports", "/users", "/activity"],
   Pengadaan: ["/", "/products", "/purchases", "/inventory"],
   Gudang: ["/", "/inventory", "/purchases", "/production"],
@@ -106,9 +106,9 @@ export function AppShell({ children, user }: { children: ReactNode; user: { name
       const supabase = createSupabaseBrowserClient();
       if (!supabase) { setNotificationError("Koneksi Supabase tidak tersedia."); return; }
       try {
-      const roleCanReadStock = ["Pemilik", "Admin", "Pengadaan", "Gudang", "Produksi", "Penjualan", "Keuangan"].includes(roleKey);
-      const roleCanReadPurchases = ["Pemilik", "Admin", "Pengadaan", "Gudang", "Keuangan"].includes(roleKey);
-      const roleCanReadProduction = ["Pemilik", "Admin", "Produksi", "Gudang", "Keuangan"].includes(roleKey);
+      const roleCanReadStock = ["Manager", "Admin", "Pengadaan", "Gudang", "Produksi", "Penjualan", "Keuangan"].includes(roleKey);
+      const roleCanReadPurchases = ["Manager", "Admin", "Pengadaan", "Gudang", "Keuangan"].includes(roleKey);
+      const roleCanReadProduction = ["Manager", "Admin", "Produksi", "Gudang", "Keuangan"].includes(roleKey);
       const checks = await Promise.all([
         roleCanReadStock ? supabase.from("stock_balances").select("item_code,item_name,quantity,minimum_stock") : Promise.resolve({ data: null, error: null }),
         roleCanReadPurchases ? supabase.from("purchase_orders").select("id,supplier_name").eq("status", "Menunggu Persetujuan").limit(5) : Promise.resolve({ data: null, error: null }),

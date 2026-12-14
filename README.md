@@ -14,10 +14,10 @@ Developed for EIS Exam.
 
 ## Menyiapkan Supabase
 
-1. Pastikan skema awal sudah diterapkan. Jika belum, jalankan `supabase/migrations/202610260001_initial_schema.sql` sekali. Setelah itu jalankan `supabase/migrations/202610260002_workflows.sql`, lalu `supabase/migrations/202610260003_anonymous_demo_admin.sql` jika login demo diperlukan, kemudian `supabase/migrations/202612130001_profile_emails.sql` dan `supabase/migrations/202612130002_admin_role_access.sql`. Migrasi role Admin tetap diperlukan meski login demo tidak dipakai. Jangan menjalankan migrasi awal ulang jika tabelnya sudah ada.
+1. Pastikan skema awal sudah diterapkan. Jika belum, jalankan `supabase/migrations/202610260001_initial_schema.sql` sekali. Setelah itu jalankan `supabase/migrations/202610260002_workflows.sql`, lalu `supabase/migrations/202610260003_anonymous_demo_admin.sql` bila diperlukan, kemudian `supabase/migrations/202612130001_profile_emails.sql`, `supabase/migrations/202612130002_admin_role_access.sql`, dan terakhir `supabase/migrations/202612140001_rename_role_to_manager.sql`. Migrasi role Admin tetap diperlukan. Jangan menjalankan migrasi awal ulang jika tabelnya sudah ada.
 2. Untuk database baru yang kosong, jalankan `supabase/seed.sql` setelah migrasi jika Anda ingin mengisi data awal ilustrasi. Jangan jalankan seed pada database produksi yang berisi data perusahaan.
 3. Buat akun di Supabase Authentication, lalu buat baris `public.profiles` dengan `id` yang sama dengan `auth.users.id`, nama, peran, dan `active = true`.
-4. Peran yang tersedia: `Pemilik`, `Admin`, `Pengadaan`, `Gudang`, `Produksi`, `Penjualan`, dan `Keuangan`.
+4. Peran yang tersedia: `Manager`, `Admin`, `Pengadaan`, `Gudang`, `Produksi`, `Penjualan`, dan `Keuangan`.
 5. Login ke aplikasi. Jika koneksi, tabel, policy, atau fungsi database bermasalah, halaman menampilkan errornya dan tidak mengganti data dengan contoh.
 
 `SUPABASE_SERVICE_ROLE_KEY` hanya diperlukan untuk mengirim undangan dari modul Pengguna. Simpan sebagai variabel server di `.env.local` atau environment deployment; jangan pernah menambahkan awalan `NEXT_PUBLIC_` atau mengirimnya ke browser. Tanpa key tersebut, undangan bisa dibuat dari Supabase Authentication lalu profilnya ditautkan dengan `auth.users.id`.
@@ -29,7 +29,7 @@ Developed for EIS Exam.
 - Data pemasok dan bahan baku ditambahkan dari halaman Pengadaan; data pelanggan ditambahkan dari halaman Penjualan.
 - Persediaan dihitung dari mutasi masuk dan keluar. Penerimaan pembelian, hasil QC, dan pemenuhan pesanan membuat mutasi terkait.
 - Pengadaan, produksi, penjualan, pembayaran, biaya, dan verifikasi menggunakan fungsi transaksi di migrasi workflow agar perubahan berurutan disimpan secara atomik.
-- Pusat Bantuan menyimpan tiket ke tabel `support_tickets`. Pemilik dan Admin dapat memproses atau menyelesaikan tiket.
+- Pusat Bantuan menyimpan tiket ke tabel `support_tickets`. Manager dan Admin dapat memproses atau menyelesaikan tiket.
 - Row Level Security membatasi data dan tindakan berdasarkan peran. Jika aksi ditolak, UI menampilkan pesan dari aturan database.
 - Laporan dan unduhan CSV diambil dari baris yang sedang dimuat dari Supabase.
 

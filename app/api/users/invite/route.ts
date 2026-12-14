@@ -11,8 +11,8 @@ export async function POST(request: NextRequest) {
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return NextResponse.json({ error: "Silakan login kembali." }, { status: 401 });
   const { data: profile, error: profileError } = await supabase.from("profiles").select("role,active").eq("id", user.id).maybeSingle();
-  if (profileError || !profile?.active || !["Pemilik", "Admin"].includes(profile.role)) {
-    return NextResponse.json({ error: "Hanya Pemilik atau Admin aktif yang dapat mengundang pengguna." }, { status: 403 });
+  if (profileError || !profile?.active || !["Manager", "Admin"].includes(profile.role)) {
+    return NextResponse.json({ error: "Hanya Manager atau Admin aktif yang dapat mengundang pengguna." }, { status: 403 });
   }
 
   let body: { email?: string; fullName?: string; role?: string };
@@ -23,7 +23,7 @@ export async function POST(request: NextRequest) {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !fullName || !allowedRoles.includes(role)) {
     return NextResponse.json({ error: "Nama, email valid, dan peran staf wajib diisi." }, { status: 400 });
   }
-  if (profile.role === "Admin" && role === "Pemilik") return NextResponse.json({ error: "Admin tidak dapat membuat akun Pemilik." }, { status: 403 });
+  if (profile.role === "Admin" && role === "Manager") return NextResponse.json({ error: "Admin tidak dapat membuat akun Manager." }, { status: 403 });
 
   const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!serviceRoleKey) return NextResponse.json({ error: "Undangan pengguna memerlukan SUPABASE_SERVICE_ROLE_KEY di environment server. Atur di .env.local tanpa awalan NEXT_PUBLIC_, lalu restart aplikasi." }, { status: 503 });

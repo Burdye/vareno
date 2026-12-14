@@ -7,7 +7,7 @@ export async function POST(request: NextRequest, context: { params: Promise<{ id
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return NextResponse.json({ error: "Silakan login kembali." }, { status: 401 });
   const { data: profile, error: profileError } = await supabase.from("profiles").select("role,active").eq("id", user.id).maybeSingle();
-  if (profileError || !profile?.active || !["Pemilik", "Admin"].includes(profile.role)) return NextResponse.json({ error: "Hanya Pemilik atau Admin aktif yang dapat memperbarui tiket." }, { status: 403 });
+  if (profileError || !profile?.active || !["Manager", "Admin"].includes(profile.role)) return NextResponse.json({ error: "Hanya Manager atau Admin aktif yang dapat memperbarui tiket." }, { status: 403 });
   let body: { status?: string };
   try { body = await request.json() as typeof body; } catch { return NextResponse.json({ error: "Isi permintaan tidak valid." }, { status: 400 }); }
   const { id } = await context.params;

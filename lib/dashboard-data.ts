@@ -22,10 +22,10 @@ export type DashboardSnapshot = {
 const money = formatRupiah;
 const idDate = (value: string | Date) => new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Makassar" }).format(new Date(value));
 const firstRelation = <T,>(value: T | T[] | null | undefined): T | undefined => Array.isArray(value) ? value[0] : value ?? undefined;
-const roleCanReadSales = (role: string) => ["Pemilik", "Admin", "Gudang", "Penjualan", "Keuangan"].includes(role);
-const roleCanReadStock = (role: string) => ["Pemilik", "Admin", "Pengadaan", "Gudang", "Produksi", "Penjualan", "Keuangan"].includes(role);
-const roleCanReadProduction = (role: string) => ["Pemilik", "Admin", "Produksi", "Gudang", "Keuangan"].includes(role);
-const roleCanReadPurchases = (role: string) => ["Pemilik", "Admin", "Pengadaan", "Gudang", "Keuangan"].includes(role);
+const roleCanReadSales = (role: string) => ["Manager", "Admin", "Gudang", "Penjualan", "Keuangan"].includes(role);
+const roleCanReadStock = (role: string) => ["Manager", "Admin", "Pengadaan", "Gudang", "Produksi", "Penjualan", "Keuangan"].includes(role);
+const roleCanReadProduction = (role: string) => ["Manager", "Admin", "Produksi", "Gudang", "Keuangan"].includes(role);
+const roleCanReadPurchases = (role: string) => ["Manager", "Admin", "Pengadaan", "Gudang", "Keuangan"].includes(role);
 
 function emptySnapshot(error: string | null, greetingName = "") : DashboardSnapshot {
   return {
