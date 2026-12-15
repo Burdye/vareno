@@ -85,7 +85,7 @@ export default function AboutPage() {
             <Link href="/login" className="about-primary-link">Jelajahi aplikasi <ArrowRight size={16} /></Link>
             <a href="#cerita" className="about-text-link">Kenali VARENO <ArrowDown size={15} /></a>
           </div>
-          <div className="about-hero-note"><Sparkles size={15} />Satu alur informasi, dari bahan sampai penjualan.</div>
+          <div className="about-hero-note">Satu alur informasi, dari bahan sampai penjualan.</div>
         </div>
 
         <div className="about-hero-art" role="img" aria-label="Ilustrasi kemeja dan alur kerja produk fashion">
